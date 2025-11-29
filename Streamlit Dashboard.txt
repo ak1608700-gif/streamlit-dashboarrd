@@ -1,0 +1,39 @@
+import streamlit as st
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+st.title("stream app of vgu")
+st.text("Welcome to our deshboard")
+st.header("I am a header")
+st.write("you can write",10+5)
+
+name = st.text_input("Enter your name")
+age = st.number_input("Enter your age")
+st.write("your name is:", name, "your age is:", age)
+
+st.selectbox("Enter your course:", ["BCA", "BTECH", "MCA"])
+
+if st.button("click ME"):
+    st.success("clicked Button")
+
+file = st.file_uploader("Upload your file")
+if file:
+    content = file.read()
+    st.write("file Uploaded successfully!!!")
+
+data = {"Name": ["TOM","Jack","Ravi"], "Marks": [10,20,10]}
+df = pd.DataFrame(data)
+st.dataframe(df)
+
+data2 = pd.DataFrame({"Marks":[10,20,10]})
+st.line_chart(data2)
+st.bar_chart(data2)
+
+# Pie chart
+subject = ["Python", "C++", "Java"]
+marks = [10, 20, 10]
+
+fig, ax = plt.subplots()
+ax.pie(marks, labels=subject, autopct="%1.1f%%")
+st.pyplot(fig)
